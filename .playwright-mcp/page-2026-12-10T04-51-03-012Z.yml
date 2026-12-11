@@ -1,0 +1,94 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to content":
+      - /url: "#geist-skip-nav"
+    - navigation [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - link "Go to Vercel homepage" [ref=e6] [cursor=pointer]:
+            - /url: https://vercel.com/home?utm_source=next-site&utm_medium=banner&utm_campaign=agent-feedback
+            - img "Vercel" [ref=e7]
+          - link "Go to the homepage" [ref=e11] [cursor=pointer]:
+            - /url: /
+            - img "NextjsLogotype" [ref=e12]
+        - link "Showcase" [ref=e13] [cursor=pointer]:
+          - /url: /showcase
+        - link "Docs" [ref=e14] [cursor=pointer]:
+          - /url: /docs
+        - link "Blog" [ref=e15] [cursor=pointer]:
+          - /url: /blog
+        - link "Templates" [ref=e16] [cursor=pointer]:
+          - /url: https://vercel.com/templates/next.js?utm_source=next-site&utm_medium=navbar&utm_campaign=next_site_nav_templates
+        - link "Enterprise" [ref=e19] [cursor=pointer]:
+          - /url: https://vercel.com/contact/sales?utm_source=next-site&utm_medium=navbar&utm_campaign=next_site_nav_enterprise
+      - generic [ref=e22]:
+        - button "Search... CtrlK" [ref=e23] [cursor=pointer]:
+          - text: Search...
+          - generic [ref=e24]: CtrlK
+        - link "Vercel Deploy" [ref=e25] [cursor=pointer]:
+          - /url: https://vercel.com/new/clone?utm_source=next-site&utm_medium=banner&b=main&s=https%3A%2F%2Fgithub.com%2Fvercel%2Fvercel%2Ftree%2Fmain%2Fexamples%2Fnextjs&template=nextjs&teamCreateStatus=hidden&utm_campaign=agent-feedback
+          - img "Vercel" [ref=e27]
+          - generic [ref=e28]: Deploy
+        - link "Learn" [ref=e29] [cursor=pointer]:
+          - /url: /learn
+  - main [ref=e31]:
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - heading "Agent feedback" [level=1] [ref=e34]
+        - paragraph [ref=e35]: Review a report prepared by your coding agent before deciding whether to send it to the Next.js team. The agent attempts to anonymize each report, but you should remove anything you don't want to include. Nothing is sent until you choose to.
+      - generic [ref=e36]:
+        - region "Report from Codex" [ref=e37]:
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: Report from Codex
+            - textbox "Summary" [ref=e45]: Turbopack build loses a CSS worker before connection
+          - region "Steps to reproduce" [ref=e46]:
+            - heading "Steps to reproduce" [level=3] [ref=e47]
+            - list [ref=e48]:
+              - listitem [ref=e49]:
+                - generic [aria-hidden] [ref=e50]: "1."
+                - textbox "Reproduction step 1" [ref=e53]: In a Next.js 16.4.3 app, run the default Turbopack production build.
+                - button "Remove reproduction step 1 from report" [ref=e54] [cursor=pointer]
+              - listitem [ref=e57]:
+                - generic [aria-hidden] [ref=e58]: "2."
+                - textbox "Reproduction step 2" [ref=e61]: Let the build process the root stylesheet through PostCSS.
+                - button "Remove reproduction step 2 from report" [ref=e62] [cursor=pointer]
+          - region "What happened" [ref=e65]:
+            - heading "What happened" [level=3] [ref=e66]
+            - list [ref=e67]:
+              - listitem [ref=e68]:
+                - generic [aria-hidden] [ref=e69]: •
+                - textbox "Observed result 1" [ref=e72]: The production build stops with a Turbopack internal error during CSS processing.
+                - button "Remove observed result 1 from report" [ref=e73] [cursor=pointer]
+              - listitem [ref=e76]:
+                - generic [aria-hidden] [ref=e77]: •
+                - textbox "Observed result 2" [ref=e80]: A spawned Node worker exits with code 0 before Turbopack connects to it.
+                - button "Remove observed result 2 from report" [ref=e81] [cursor=pointer]
+          - region "What was expected" [ref=e84]:
+            - heading "What was expected" [level=3] [ref=e85]
+            - list [ref=e86]:
+              - listitem [ref=e87]:
+                - textbox "Expected result" [ref=e90]: The CSS worker should remain available so the production build can finish, or the build should report a clear recoverable cause.
+          - region "Attached to this report" [ref=e91]:
+            - group [ref=e92]:
+              - heading "Attached to this report" [level=3] [ref=e94] [cursor=pointer]
+              - option "Unexpected behavior" [selected]
+              - option "Documentation mismatch"
+              - option "Misleading error"
+              - option "Repeated failed approach"
+              - option "Non-obvious workaround"
+              - option "Development"
+              - option "Production build" [selected]
+              - option "Production server"
+              - option "Test"
+              - option "Turbopack" [selected]
+              - option "Webpack"
+              - option "Bundler unknown"
+              - option "Observed once" [selected]
+              - option "Reproduced"
+              - option "Blocked" [selected]
+              - option "Worked around"
+              - option "Resolved"
+        - generic [ref=e100]:
+          - paragraph [ref=e101]: No other data from your project or machine is attached.
+          - button "Send feedback" [ref=e102] [cursor=pointer]
+  - alert [ref=e104]

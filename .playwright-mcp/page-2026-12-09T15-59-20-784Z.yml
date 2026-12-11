@@ -1,0 +1,47 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - link "Logo SIWARGA SIWARGA" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]:
+            - img "Logo SIWARGA" [ref=e9]
+            - generic [ref=e10]: SIWARGA
+        - generic [ref=e12]:
+          - heading "Layanan Digital Warga" [level=1] [ref=e13]:
+            - generic [ref=e14]: Layanan
+            - generic [ref=e15]: Digital Warga
+          - paragraph [ref=e16]: Urus surat, pantau informasi lingkungan, dan kelola iuran warga dalam satu layanan yang mudah diakses.
+        - img "Ilustrasi rumah dan lingkungan warga saat matahari terbit" [ref=e18]:
+          - generic [ref=e41]: SIWARGA
+      - generic [ref=e47]:
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - heading "Masuk ke SIWARGA" [level=2] [ref=e52]
+            - paragraph [ref=e53]: Gunakan email yang sudah terdaftar.
+          - generic [ref=e54]:
+            - text: Email
+            - textbox "Email" [ref=e56]:
+              - /placeholder: nama@contoh.com
+          - generic [ref=e58]:
+            - text: Kata sandi
+            - generic [ref=e59]:
+              - textbox "Kata sandi" [ref=e60]:
+                - /placeholder: Masukkan kata sandi
+              - button "Tampilkan password" [ref=e61] [cursor=pointer]
+          - button "Masuk" [ref=e68] [cursor=pointer]
+          - paragraph [ref=e69]:
+            - text: Belum punya akun?
+            - link "Daftar di sini" [ref=e70] [cursor=pointer]:
+              - /url: /register
+        - paragraph [ref=e71]: © 2026 SIWARGA · Layanan Digital Warga
+  - region "Notifications alt+T"
+  - generic [ref=e76] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e77]
+    - generic [ref=e81]:
+      - button "Open issues overlay" [ref=e82]:
+        - generic [ref=e83]:
+          - generic [aria-hidden] [ref=e84]: "0"
+          - generic [ref=e85]: "1"
+        - generic [ref=e86]: Insight
+      - button "Collapse issues badge" [ref=e87]

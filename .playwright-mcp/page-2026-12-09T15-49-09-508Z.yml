@@ -1,0 +1,47 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - link "Logo SIWARGA SIWARGA" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]:
+            - img "Logo SIWARGA" [ref=e9]
+            - generic [ref=e10]: SIWARGA
+        - generic [ref=e12]:
+          - heading "Layanan digital warga. Lebih dekat, lebih mudah." [level=1] [ref=e13]:
+            - text: Layanan digital warga.
+            - generic [ref=e14]: Lebih dekat, lebih mudah.
+          - paragraph [ref=e15]: Urus surat, pantau informasi lingkungan, dan kelola iuran warga dalam satu layanan yang mudah diakses.
+        - img "Ilustrasi rumah dan lingkungan warga saat matahari terbit" [ref=e17]:
+          - generic [ref=e40]: BALAI WARGA
+      - generic [ref=e46]:
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - heading "Masuk ke SIWARGA" [level=2] [ref=e51]
+            - paragraph [ref=e52]: Gunakan email yang sudah terdaftar.
+          - generic [ref=e53]:
+            - text: Email
+            - textbox "Email" [ref=e55]:
+              - /placeholder: nama@contoh.com
+          - generic [ref=e57]:
+            - text: Kata sandi
+            - generic [ref=e58]:
+              - textbox "Kata sandi" [ref=e59]:
+                - /placeholder: Masukkan kata sandi
+              - button "Tampilkan password" [ref=e60] [cursor=pointer]
+          - button "Masuk" [ref=e67] [cursor=pointer]
+          - paragraph [ref=e68]:
+            - text: Belum punya akun?
+            - link "Daftar di sini" [ref=e69] [cursor=pointer]:
+              - /url: /register
+        - paragraph [ref=e70]: © 2026 SIWARGA · Layanan Digital Warga
+  - region "Notifications alt+T"
+  - generic [ref=e75] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e76]
+    - generic [ref=e80]:
+      - button "Open issues overlay" [ref=e81]:
+        - generic [ref=e82]:
+          - generic [aria-hidden] [ref=e83]: "0"
+          - generic [ref=e84]: "1"
+        - generic [ref=e85]: Insight
+      - button "Collapse issues badge" [ref=e86]
