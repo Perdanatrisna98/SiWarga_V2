@@ -26,7 +26,7 @@ export function CctvRecordingDeleteButton({ recordingId, cameraName }: { recordi
     }
   }
 
-  return <div className="mt-3">
+  return <div>
     <button type="button" disabled={busy} onClick={deleteRecording} className="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-60">
       {busy ? "Menghapus…" : "Hapus rekaman"}
     </button>

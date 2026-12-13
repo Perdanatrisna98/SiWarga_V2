@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { KEUANGAN_TABLE_STATEMENTS } from "./keuangan-table.mjs";
+import { ensureForeignKeys } from "./foreign-keys.mjs";
 import "./load-env.mjs";
 
 const DB_NAME = process.env.DB_NAME || "siwarga_v2";
@@ -126,6 +127,8 @@ try {
     );
     console.log('Indeks unik "midtrans_order_id" ditambahkan ke "iuran_tagihan".');
   }
+
+  await ensureForeignKeys(connection, DB_NAME);
 
   console.log(`Tabel keuangan dan iuran siap di database "${DB_NAME}".`);
 } finally {

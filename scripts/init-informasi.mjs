@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { ensureInformasiTable } from "./informasi-table.mjs";
+import { ensureForeignKeys } from "./foreign-keys.mjs";
 import "./load-env.mjs";
 
 const connection = await mysql.createConnection({
@@ -12,6 +13,7 @@ const connection = await mysql.createConnection({
 
 try {
   await ensureInformasiTable(connection);
+  await ensureForeignKeys(connection, process.env.DB_NAME || "siwarga_v2");
   console.log("Tabel informasi_warga siap.");
 } finally {
   await connection.end();

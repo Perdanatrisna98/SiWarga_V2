@@ -20,7 +20,7 @@ export type {
 type LaporanRow = RowDataPacket & Omit<LaporanRecord, "id" | "guest_count" | "reporter_user_id"> & {
   id: number;
   guest_count: number | null;
-  reporter_user_id: number;
+  reporter_user_id: number | null;
 };
 
 type EscalationRow = RowDataPacket & LaporanEscalation & { laporan_id: number };
@@ -98,7 +98,7 @@ export async function listLaporan(session: Session): Promise<LaporanRecord[]> {
   return rows.map((row) => ({
     ...row,
     id: Number(row.id),
-    reporter_user_id: Number(row.reporter_user_id),
+    reporter_user_id: row.reporter_user_id === null ? null : Number(row.reporter_user_id),
     guest_count: row.guest_count === null ? null : Number(row.guest_count),
     escalated_to: row.escalated_to,
     escalation_status: row.escalation_status,

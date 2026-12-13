@@ -30,7 +30,7 @@ export type PengajuanSurat = {
   title: string;
   purpose: string;
   description: string | null;
-  applicant_user_id: number;
+  applicant_user_id: number | null;
   applicant_name: string;
   nik: string;
   phone: string | null;

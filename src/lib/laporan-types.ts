@@ -23,7 +23,7 @@ export type LaporanRecord = {
   visit_at: string | null;
   destination: string | null;
   vehicle_plate: string | null;
-  reporter_user_id: number;
+  reporter_user_id: number | null;
   reporter_name: string;
   rw: string;
   rt: string;

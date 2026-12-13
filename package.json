@@ -14,7 +14,8 @@
     "db:informasi": "node scripts/init-informasi.mjs",
     "db:cctv": "node scripts/init-cctv.mjs",
     "db:laporan": "node scripts/init-laporan.mjs",
-    "db:layanan": "node scripts/init-layanan.mjs"
+    "db:layanan": "node scripts/init-layanan.mjs",
+    "db:relations": "node scripts/init-relations.mjs"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "^1.2.4",

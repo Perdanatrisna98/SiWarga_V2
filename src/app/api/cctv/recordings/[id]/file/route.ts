@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 
 type FileRow = RowDataPacket & { file_path: string; mime_type: string; camera_name: string; rw: string | null; rt: string | null };
 
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sesi tidak valid." }, { status: 401 });
   if (session.role === "warga") return NextResponse.json({ error: "Akses riwayat tidak tersedia." }, { status: 403 });
@@ -41,6 +41,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Rekaman tidak ditemukan." }, { status: 404 });
   }
   const filename = path.basename(recording.file_path);
+  const extension = path.extname(filename).slice(1).toLowerCase();
   const fullPath = path.join(process.cwd(), "data", "cctv-recordings", filename);
   let size: number;
   try {
@@ -48,7 +49,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   } catch {
     return NextResponse.json({ error: "File rekaman tidak tersedia di penyimpanan." }, { status: 404 });
   }
-  const range = _request.headers.get("range");
+  const range = request.headers.get("range");
   let start = 0;
   let end = size - 1;
   if (range) {
@@ -69,9 +70,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     end = Math.min(end, size - 1);
   }
   const stream = createReadStream(fullPath, { start, end });
+  const download = new URL(request.url).searchParams.get("download") === "1";
   const headers: Record<string, string> = {
     "Content-Type": recording.mime_type,
-    "Content-Disposition": `inline; filename="cctv-${id}.${path.extname(filename).slice(1)}"`,
+    "Content-Disposition": `${download ? "attachment" : "inline"}; filename="cctv-${id}.${extension}"`,
     "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff",
     "Accept-Ranges": "bytes",

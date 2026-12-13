@@ -19,14 +19,14 @@ export type {
 
 type SuratRow = RowDataPacket & Omit<PengajuanSurat, "id" | "applicant_user_id"> & {
   id: number;
-  applicant_user_id: number;
+  applicant_user_id: number | null;
 };
 
 function mapRow(row: SuratRow): PengajuanSurat {
   return {
     ...row,
     id: Number(row.id),
-    applicant_user_id: Number(row.applicant_user_id),
+    applicant_user_id: row.applicant_user_id === null ? null : Number(row.applicant_user_id),
   };
 }
 

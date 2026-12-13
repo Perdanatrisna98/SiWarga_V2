@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { ensureUsersRegion, USERS_TABLE_SQL } from "./users-region.mjs";
+import { ensureForeignKeys } from "./foreign-keys.mjs";
 import "./load-env.mjs";
 
 const DB_NAME = process.env.DB_NAME || "siwarga_v2";
@@ -20,6 +21,7 @@ try {
   await connection.query(USERS_TABLE_SQL);
 
   const added = await ensureUsersRegion(connection, DB_NAME);
+  await ensureForeignKeys(connection, DB_NAME);
 
   console.log(`Database "${DB_NAME}" siap.`);
   console.log(

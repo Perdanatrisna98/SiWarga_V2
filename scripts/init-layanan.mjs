@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { ensureLayananColumns, LAYANAN_TABLE_SQL } from "./layanan-table.mjs";
+import { ensureForeignKeys } from "./foreign-keys.mjs";
 import "./load-env.mjs";
 
 const DB_NAME = process.env.DB_NAME || "siwarga_v2";
@@ -15,6 +16,7 @@ try {
   await connection.query(`USE \`${DB_NAME}\``);
   await connection.query(LAYANAN_TABLE_SQL);
   await ensureLayananColumns(connection, DB_NAME);
+  await ensureForeignKeys(connection, DB_NAME);
   console.log(`Tabel "pengajuan_surat" pada database "${DB_NAME}" siap.`);
 } finally {
   await connection.end();

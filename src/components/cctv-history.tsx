@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cctv, ChevronLeft } from "lucide-react";
+import { Cctv, ChevronLeft, Download } from "lucide-react";
 import type { CctvRecording } from "@/lib/cctv-recordings";
 import { CctvRecordControl } from "@/components/cctv-record-control";
 import { CctvRecordingDeleteButton } from "@/components/cctv-recording-delete-button";
@@ -107,7 +107,23 @@ export function CctvHistory({
                         activeRecordingId={recording.id}
                       />
                     )}
-                  {canRecord && recording.status !== "recording" && (
+                  {recording.status === "ready" && (
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <Button asChild size="sm" variant="outline">
+                        <a href={`/api/cctv/recordings/${recording.id}/file?download=1`}>
+                          <Download className="h-4 w-4" />
+                          Download
+                        </a>
+                      </Button>
+                      {canRecord && (
+                        <CctvRecordingDeleteButton
+                          recordingId={recording.id}
+                          cameraName={recording.camera_name}
+                        />
+                      )}
+                    </div>
+                  )}
+                  {canRecord && recording.status === "failed" && (
                     <CctvRecordingDeleteButton
                       recordingId={recording.id}
                       cameraName={recording.camera_name}

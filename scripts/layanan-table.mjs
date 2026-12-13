@@ -5,7 +5,7 @@ export const LAYANAN_TABLE_SQL = `
     title VARCHAR(160) NOT NULL,
     purpose VARCHAR(500) NOT NULL,
     description TEXT NULL,
-    applicant_user_id INT UNSIGNED NOT NULL,
+    applicant_user_id INT UNSIGNED NULL,
     applicant_name VARCHAR(100) NOT NULL,
     nik VARCHAR(32) NOT NULL,
     phone VARCHAR(30) NULL,

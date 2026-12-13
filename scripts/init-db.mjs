@@ -10,6 +10,7 @@ import { ensureInformasiTable } from "./informasi-table.mjs";
 import { CCTV_RECORDINGS_TABLE_SQL, CCTV_TABLE_SQL, ensureCctvColumns } from "./cctv-table.mjs";
 import { ensureLaporanEscalationColumns, LAPORAN_ESCALATION_TABLE_SQL, LAPORAN_TABLE_SQL } from "./laporan-table.mjs";
 import { ensureLayananColumns, LAYANAN_TABLE_SQL } from "./layanan-table.mjs";
+import { ensureForeignKeys } from "./foreign-keys.mjs";
 import "./load-env.mjs";
 
 const DB_NAME = process.env.DB_NAME || "siwarga_v2";
@@ -46,6 +47,7 @@ try {
   await ensureLaporanEscalationColumns(connection, DB_NAME);
   await connection.query(LAYANAN_TABLE_SQL);
   await ensureLayananColumns(connection, DB_NAME);
+  await ensureForeignKeys(connection, DB_NAME);
 
   const accounts = [
     {

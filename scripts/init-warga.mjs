@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { WARGA_TABLE_SQL } from "./warga-table.mjs";
+import { ensureForeignKeys } from "./foreign-keys.mjs";
 import "./load-env.mjs";
 
 const DB_NAME = process.env.DB_NAME || "siwarga_v2";
@@ -67,6 +68,8 @@ try {
       "ALTER TABLE warga ADD CONSTRAINT fk_warga_family_head FOREIGN KEY (family_head_id) REFERENCES warga(id) ON DELETE SET NULL",
     );
   }
+
+  await ensureForeignKeys(connection, DB_NAME);
 
   console.log(`Tabel "warga" siap di database "${DB_NAME}".`);
 } finally {
