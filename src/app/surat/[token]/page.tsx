@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { headers } from "next/headers";
 import QRCode from "qrcode";
@@ -111,49 +112,87 @@ export default async function VerifyLetterPage({ params }: { params: Promise<{ t
   const qr = await QRCode.toDataURL(verifyUrl, { width: 180, margin: 1, errorCorrectionLevel: "M" });
 
   return (
-    <main className="min-h-screen bg-[#F4F4F5] px-4 py-8 print:bg-white print:px-0 print:py-0">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-          <Link href="/" className="text-sm font-medium text-primary hover:underline">← SIWARGA</Link>
-          <div className="flex flex-wrap gap-2">
-            <a href={qr} download={`QR-Surat-${letter.id}.png`} className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50">Unduh QR</a>
-            <PrintButton label="Cetak / Simpan PDF" />
+    <main id="surat-digital-page" className="min-h-screen bg-slate-100 px-4 py-8 print:min-h-0 print:bg-white print:px-0 print:py-0">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
+          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700">
+            <span aria-hidden="true">←</span> Kembali ke SIWARGA
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
+              <Icon name="check" className="h-3.5 w-3.5" /> Surat terverifikasi
+            </span>
+            <PrintButton label="Cetak / Simpan PDF" printTitle={`Surat ${letter.applicant_name} - ${letter.document_number || letter.id}`} />
           </div>
         </div>
-        <article className="relative rounded-2xl border border-zinc-200 bg-white p-8 sm:p-12 print:rounded-none print:border-0 print:p-0">
-          <div className={`mb-8 flex items-center gap-3 rounded-xl border p-4 print:hidden ${valid ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-rose-200 bg-rose-50 text-rose-800"}`}>
-            <Icon name={valid ? "check" : "file"} className="h-5 w-5" />
-            <div><p className="text-sm font-bold">{valid ? "SURAT ASLI · TERVERIFIKASI" : "SURAT TIDAK ASLI · VERIFIKASI GAGAL"}</p><p className="mt-0.5 text-xs">{valid ? "Kode QR terdaftar dan data surat sesuai dengan segel digital SIWARGA." : "Data surat tidak sesuai dengan segel digital. Jangan gunakan surat ini."}</p></div>
+
+        <article id="surat-kertas" className="mx-auto">
+          <Image src="/image/logo.png" alt="" aria-hidden="true" width={500} height={500} priority className="surat-watermark" />
+          <div className="mb-7 grid grid-cols-[22mm_1fr_22mm] items-center border-b-[3px] border-double border-slate-900 pb-4 text-center">
+              <div className="grid h-[22mm] w-[22mm] place-items-center">
+                <Image
+                  src="/image/logo.png"
+                  alt="Logo SIWARGA"
+                  width={64}
+                  height={64}
+                  priority
+                  className="h-[18mm] w-[18mm] object-contain"
+                />
+              </div>
+              <div className="flex-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Pemerintah Lingkungan Warga</p>
+                <p className="mt-1 text-lg font-bold uppercase tracking-wide text-slate-950 sm:text-xl">Surat Keterangan</p>
+                <p className="mt-1 text-xs font-medium text-slate-600">RT {letter.rt} / RW {letter.rw}</p>
+              </div>
+              <div className="h-[22mm] w-[22mm]" aria-hidden="true" />
           </div>
 
-          <div className="border-b-2 border-slate-900 pb-5 text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em]">Pemerintah Lingkungan Warga</p>
-            <p className="mt-1 text-xs text-slate-600">RT {letter.rt} / RW {letter.rw}</p>
-            <h1 className="mt-6 text-xl font-bold uppercase underline underline-offset-4">{SURAT_TYPE_LABEL[letter.type]}</h1>
-            <p className="mt-3 text-base font-bold">{letter.title}</p>
-            <p className="mt-2 text-sm">Nomor: {letter.document_number || "—"}</p>
-          </div>
-
-          <section className="space-y-4 py-7 text-sm leading-7 text-slate-800">
-            <p>Yang bertanda tangan di bawah ini menerangkan bahwa:</p>
-            <div className="grid grid-cols-[130px_1fr] gap-y-1">
-              <span>Nama</span><span className="font-semibold">: {letter.applicant_name}</span>
-              <span>Alamat</span><span>: {letter.address}</span>
-              <span>Wilayah</span><span>: RT {letter.rt} / RW {letter.rw}</span>
+          <div className="mb-7 text-center">
+              <h1 className="text-base font-bold uppercase underline decoration-1 underline-offset-4">{SURAT_TYPE_LABEL[letter.type]}</h1>
+              <p className="mt-2 text-sm font-semibold">Perihal: {letter.title}</p>
+              <p className="mt-1 font-mono text-xs">Nomor: {letter.document_number || "—"}</p>
             </div>
-            <p className="pt-2">Surat ini dibuat untuk keperluan <strong>{letter.purpose}</strong>.</p>
-            {letter.description && <p>{letter.description}</p>}
-            <p>Demikian surat keterangan ini dibuat agar dapat dipergunakan sebagaimana mestinya.</p>
+
+            <section className="space-y-4 text-[11pt] leading-[1.65]">
+              <p className="text-justify">Yang bertanda tangan di bawah ini, Ketua RT {letter.rt} / RW {letter.rw} Lingkungan Warga, menerangkan bahwa:</p>
+              <dl className="grid grid-cols-[36mm_1fr] gap-x-1 gap-y-1 pl-2">
+                <dt>Nama</dt><dd className="font-semibold">: {letter.applicant_name}</dd>
+                <dt>Alamat</dt><dd className="break-words">: {letter.address}</dd>
+                <dt>Wilayah</dt><dd>: RT {letter.rt} / RW {letter.rw}</dd>
+              </dl>
+              <p className="pt-2 text-justify">Yang bersangkutan benar merupakan warga di lingkungan kami. Surat ini dibuat untuk keperluan <strong>{letter.purpose}</strong>.</p>
+              {letter.description && <p className="whitespace-pre-wrap text-justify">{letter.description}</p>}
+              <p className="pt-1 text-justify">Demikian surat keterangan ini dibuat agar dapat dipergunakan sebagaimana mestinya.</p>
+            </section>
+
+          <section className="mt-14 border-t border-slate-200 pt-5">
+              <p className="text-center text-[9px] font-semibold uppercase tracking-[0.12em]">Disetujui dan ditandatangani secara digital</p>
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                {([["Mengetahui, Ketua RW", letter.rw_approved_name, letter.rw_approved_at, letter.rw_signature_data], ["Ketua RT", letter.rt_approved_name, letter.rt_approved_at, letter.rt_signature_data]] as const).map(([title, signer, date, signature]) => (
+                  <div key={title} className="min-w-0 text-center">
+                    <p className="text-[10px]">{title}</p>
+                    {signature ? <img src={signature} alt={`Tanda tangan ${title}`} className="mx-auto mt-1 h-16 w-full object-contain" /> : <div className="mt-1 h-16" aria-hidden="true" />}
+                    <p className="text-xs font-bold">{signer || "—"}</p>
+                    <p className="mt-1 text-[9px]">{formatSuratDate(date)}</p>
+                  </div>
+                ))}
+              </div>
           </section>
 
-          <section className="grid gap-8 border-t border-slate-200 pt-6 sm:grid-cols-2">
-            <div className="sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Disetujui dan ditandatangani secara digital</p><div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {([["Ketua RT", letter.rt_approved_name, letter.rt_approved_at, letter.rt_signature_data], ["Ketua RW", letter.rw_approved_name, letter.rw_approved_at, letter.rw_signature_data]] as const).map(([title, signer, date, signature]) => <div key={title} className="rounded-lg border border-slate-200 p-3"><p className="text-xs text-slate-500">{title}</p>{signature ? <img src={signature} alt={`Tanda tangan ${title}`} className="mt-2 h-20 w-full object-contain object-left" /> : <p className="mt-2 h-20 text-xs text-slate-400">Tanda tangan tidak tersedia</p>}<p className="mt-2 font-bold text-slate-900">{signer || "—"}</p><p className="mt-1 text-[10px] text-slate-500">{formatSuratDate(date)}</p></div>)}
-            </div></div>
-            <div><p className="text-xs text-slate-500">Ditandatangani pada</p><p className="mt-1 text-sm font-semibold">{letter.signature_created_at}</p><p className="mt-1 break-all font-mono text-[10px] text-slate-400">Kode surat: {token}</p><p className="mt-1 break-all font-mono text-[10px] text-slate-400">Segel: {letter.signature_hash}</p></div>
-            <div className="flex items-center gap-3 sm:justify-end"><img src={qr} alt="QR verifikasi surat" className="h-28 w-28" /><p className="max-w-32 text-[10px] leading-4 text-slate-500">Pindai QR untuk membuka verifikasi publik surat ini.</p></div>
-          </section>
+          <footer className="mt-auto border-t border-slate-200 pt-3">
+            <p className="mb-2 text-center text-[8px] font-semibold uppercase tracking-[0.14em]">Dokumen digital terverifikasi · SIWARGA</p>
+            <div className="grid grid-cols-[20mm_1fr] items-end gap-3">
+              <img src={qr} alt="QR verifikasi surat" className="h-[20mm] w-[20mm]" />
+              <div className="min-w-0 text-[8px] leading-[1.45]">
+                <p>Pindai QR untuk memeriksa keaslian surat.</p>
+                <p className="mt-1">Disahkan pada {formatSuratDate(letter.signature_created_at)}</p>
+                <p className="mt-1 break-all font-mono">Kode surat: {token}</p>
+                <p className="break-all font-mono">Segel digital: {letter.signature_hash}</p>
+              </div>
+            </div>
+          </footer>
         </article>
+        <p className="mx-auto mt-4 max-w-[210mm] text-center text-xs text-slate-500 print:hidden">Gunakan tombol cetak untuk mencetak dokumen atau menyimpannya sebagai PDF.</p>
       </div>
     </main>
   );

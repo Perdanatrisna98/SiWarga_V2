@@ -187,3 +187,78 @@
     border-radius: 0 !important;
   }
 }
+
+#surat-kertas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  margin: 26px auto 0;
+  padding: 16mm 20mm 13mm 26mm;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 25, 35, .25), 0 10px 30px -8px rgba(20, 25, 35, .35);
+  color: #12161d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11.5pt;
+  line-height: 1.6;
+}
+
+#surat-kertas > :not(.surat-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+#surat-kertas .surat-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 52%;
+  left: 50%;
+  width: 118mm;
+  height: 118mm;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  opacity: .045;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 900px) {
+  #surat-kertas { zoom: .72; }
+}
+
+@media screen and (max-width: 620px) {
+  #surat-kertas { zoom: .46; margin-top: 14px; }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  #surat-digital-page {
+    height: 296mm !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  #surat-digital-page > div {
+    max-width: none !important;
+    height: 296mm !important;
+    overflow: hidden !important;
+  }
+
+  #surat-kertas {
+    width: 210mm !important;
+    height: 296mm !important;
+    min-height: 296mm !important;
+    margin: 0 !important;
+    padding: 16mm 20mm 11mm 26mm !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+  }
+}
